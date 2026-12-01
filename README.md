@@ -1,414 +1,395 @@
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  Sarathi — Civilizational Mobility Network (@TheComputationalCore)          -->
+<!--  Distributed Real-Time Transit & Heritage Booking Infrastructure            -->
+<!--  Dual-Theme Vector Architecture (Auto-adapts to Dark & Light Mode)          -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-# 🚀 Sarathi --- Civilizational Mobility Platform
-
-![CI](https://github.com/TheComputationalCore/sarathi/actions/workflows/ci.yml/badge.svg)
-![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=java)
-![Spring
-Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?logo=springboot)
-![React](https://img.shields.io/badge/Frontend-React-blue?logo=react)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-blue?logo=postgresql)
-![Redis](https://img.shields.io/badge/Cache-Redis-red?logo=redis)
-![Docker](https://img.shields.io/badge/Docker-Containerized-blue?logo=docker)
-![Architecture](https://img.shields.io/badge/Architecture-Distributed-blueviolet)
-![Realtime](https://img.shields.io/badge/Realtime-WebSockets-green)
-![Payments](https://img.shields.io/badge/Payments-Razorpay-yellow)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-
-Sarathi is a **production-grade real-time bus booking platform**
-designed to model **civilizational mobility networks** connecting
-heritage circuits, pilgrimage routes, and cultural destinations.
-
-The platform demonstrates **distributed system design patterns** used in
-modern booking infrastructure.
-
-------------------------------------------------------------------------
-
-# 🌐 Live Deployment
-
-Frontend\
-https://sarathi-frontend-3zg8.onrender.com
-
-------------------------------------------------------------------------
-
-# 📌 Table of Contents
-
--   Overview
--   Key Features
--   Screenshots
--   Architecture
--   Booking Flow
--   Real-Time Seat Locking
--   Domain Model
--   Database Schema
--   API Documentation
--   Technology Stack
--   Project Structure
--   Deployment
--   Running Locally
--   License
-
-------------------------------------------------------------------------
-
-# 🧠 Overview
-
-Sarathi is designed as a **heritage mobility infrastructure**.
-
-Instead of modeling simple routes, the system represents:
-
-    Circuit → Route → Heritage Nodes → Travelers
-
-This enables the platform to support:
-
--   pilgrimage logistics
--   heritage tourism networks
--   cultural route exploration
--   real-time seat booking infrastructure
-
-The system architecture mirrors patterns used in **high-scale booking
-systems**.
-
-------------------------------------------------------------------------
-
-# ✨ Key Features
-
-### 🚍 Intelligent Route Exploration
-
-Users can explore **heritage routes and circuits** across culturally
-significant locations.
-
-### 🎟 Real-Time Seat Booking
-
-Seats are locked using **Redis concurrency control**, preventing double
-booking during payment.
-
-### ⚡ Live Seat Updates
-
-WebSockets broadcast seat changes to all users.
-
-### 💳 Secure Payments
-
-Payments are processed through **Razorpay** with server-side
-verification.
-
-### 📄 Digital Ticket Generation
-
-Successful bookings generate: - PDF tickets - QR codes - booking
-confirmation
-
-### 🛠 Admin Control Panel
-
-Admins can manage: - routes - users - bookings - system operations
-
-------------------------------------------------------------------------
-
-# 🖼 Screenshots
-
-## Homepage
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+  <img src="assets/banner-dark.svg" width="100%" alt="Sarathi — Civilizational Mobility Platform" />
+</picture>
 
 <p align="center">
-<img src="docs/screenshots/homepage1.png" width="85%">
+  <a href="https://github.com/TheComputationalCore/sarathi/actions/workflows/ci.yml">
+    <img src="https://github.com/TheComputationalCore/sarathi/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
 </p>
-
----
-
-## Login
 
 <p align="center">
-<img src="docs/screenshots/login.png" width="75%">
+  <a href="https://sarathi-frontend-3zg8.onrender.com"><strong>🌐 Live Frontend Application</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/api/api_reference.md"><strong>📘 API Reference</strong></a>
+  &nbsp;·&nbsp;
+  <code>Java 17+ · Spring Boot 3</code>
+  &nbsp;·&nbsp;
+  <code>React · TailwindCSS</code>
+  &nbsp;·&nbsp;
+  <code>PostgreSQL (Neon)</code>
+  &nbsp;·&nbsp;
+  <code>Redis</code>
+  &nbsp;·&nbsp;
+  <code>STOMP WebSockets</code>
+  &nbsp;·&nbsp;
+  <a href="LICENSE"><code>MIT License</code></a>
 </p>
-
----
-
-## Register
 
 <p align="center">
-<img src="docs/screenshots/register.png" width="75%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ticker-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/ticker-light.svg" />
+    <img src="assets/ticker-dark.svg" width="880" alt="Animated Distributed Mobility Ticker" />
+  </picture>
 </p>
-
----
-
-## Theme Selection
 
 <p align="center">
-<img src="docs/screenshots/theme.png" width="85%">
+  <em>Production-grade real-time transit booking platform modeling <strong>civilizational mobility networks</strong> across heritage circuits, pilgrimage corridors, and cultural destinations—engineered with <strong>Redis distributed seat locking, STOMP WebSocket state synchronization, and Razorpay payment verification</strong>.</em>
 </p>
-
----
-
-## Available Journeys
 
 <p align="center">
-<img src="docs/screenshots/AvailableJourneys.png" width="85%">
+  <a href="#-executive-overview">Overview</a>
+  &nbsp;·&nbsp;
+  <a href="#-distributed-system-architecture">Architecture</a>
+  &nbsp;·&nbsp;
+  <a href="#-concurrency--booking-sequence">Seat Locking</a>
+  &nbsp;·&nbsp;
+  <a href="#-civilizational-domain-model">Domain Model</a>
+  &nbsp;·&nbsp;
+  <a href="#-application-interface-showcase">Screenshots</a>
+  &nbsp;·&nbsp;
+  <a href="#-technology-stack">Tech Stack</a>
+  &nbsp;·&nbsp;
+  <a href="#-running-locally">Run Locally</a>
 </p>
 
----
+> [!NOTE]
+> **Live Cloud Deployment:** Access the React frontend at [`sarathi-frontend-3zg8.onrender.com`](https://sarathi-frontend-3zg8.onrender.com). Backend services run on Render's free tier and may take **~30 seconds** to spin up on initial request after idle periods.
 
-## Seat Selection
+<br />
 
-<p align="center">
-<img src="docs/screenshots/seatselection.png" width="85%">
-</p>
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  EXECUTIVE OVERVIEW & CORE CAPABILITIES                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
----
+## 🧠 Executive Overview
 
-## Seat Locking
+**Sarathi** reimagines transit reservation systems as a **heritage mobility infrastructure**. Rather than modeling isolated point-to-point bus routes, the platform encodes historical and cultural topology:
 
-<p align="center">
-<img src="docs/screenshots/seatlocking.png" width="85%">
-</p>
-
----
-
-## Payment Options
-
-<p align="center">
-<img src="docs/screenshots/paymentoptions.png" width="85%">
-</p>
-
----
-
-## Payment Success
-
-<p align="center">
-<img src="docs/screenshots/payment.png" width="85%">
-</p>
-
----
-
-## User Profile
-
-<p align="center">
-<img src="docs/screenshots/profile.png" width="85%">
-</p>
-
----
-
-## Ticket PDF
-
-<p align="center">
-<img src="docs/screenshots/ticketpdf.png" width="70%">
-</p>
-
-------------------------------------------------------------------------
-
-# 🏗 System Architecture
-
-    React Frontend
-           │
-           ▼
-    Spring Boot Backend API
-           │
-     ┌─────┴───────────────┐
-     │                     │
-     ▼                     ▼
-    PostgreSQL           Redis
-    Primary Data         Seat Locks
-
-------------------------------------------------------------------------
-
-# 📡 Real-Time Seat Updates
-
-Seat availability is synchronized using **WebSockets**.
-
-    /topic/seat-updates
-
-All users receive instant updates when seats are locked or booked.
-
-------------------------------------------------------------------------
-
-# 🔒 Seat Locking Strategy
-
-Example Redis lock:
-
-    SET seat:bus_12:seat_22 locked EX 300
-
--   Lock expires after **5 minutes**
--   Prevents **double booking during payment**
-
-------------------------------------------------------------------------
-
-# 🔁 Booking Flow
-
-    User selects seats
-           │
-           ▼
-    Seat Lock (Redis)
-           │
-           ▼
-    Booking Creation
-           │
-           ▼
-    Razorpay Order
-           │
-           ▼
-    Payment Verification
-           │
-           ▼
-    Booking Confirmed
-           │
-           ▼
-    Ticket Generated
-
-------------------------------------------------------------------------
-
-# 🧭 Domain Model
-
-``` mermaid
-erDiagram
-User ||--o{ Booking : makes
-Booking ||--|{ Passenger : contains
-Booking ||--|| Payment : has
-
-Bus ||--o{ BusSchedule : operates
-Bus ||--o{ RouteStop : contains
-Bus }o--|| Circuit : belongs_to
-
-BusSchedule ||--o{ Passenger : holds
-
-RouteStop }o--|| YatraPoint : references
-
-YatraPoint }o--o{ Theme : categorized_by
-YatraPoint }o--o{ Era : belongs_to
+```text
+Civilizational Circuit ──▶ Transit Route ──▶ Heritage Nodes (YatraPoints) ──▶ Travelers
 ```
 
-------------------------------------------------------------------------
+### Core Engineering Capabilities
 
-# 🗄 Database Schema
+* **🚍 Intelligent Circuit & Route Exploration:** Interactive discovery across heritage circuits, historical eras, and pilgrimage destinations with Leaflet map integration.
+* **🎟 Distributed Seat Locking (Redis Concurrency Control):** Atomic TTL-based seat locks (`EX 300s`) prevent double-booking race conditions while users complete checkout.
+* **⚡ Real-Time WebSocket Synchronization:** STOMP over WebSockets (`/topic/seat-updates`) broadcasts live seat lock, release, and booking events to all connected clients instantaneously.
+* **💳 Cryptographically Verified Payments:** End-to-end **Razorpay** order creation and server-side signature verification prior to state commitment.
+* **📄 Automated Digital Ticketing:** Generates downloadable **PDF e-tickets** embedded with scannable **QR codes** and booking confirmation metadata.
+* **🛠 Administrative Operations Console:** Full governance over circuits, routes, fleet schedules, user accounts, and system bookings.
 
-Database stores:
+<br />
 
--   users
--   circuits
--   buses
--   schedules
--   route stops
--   heritage nodes
--   bookings
--   payments
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  DISTRIBUTED SYSTEM ARCHITECTURE                                            -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-------------------------------------------------------------------------
+## 🏗 Distributed System Architecture
 
-# 📘 API Documentation
+```mermaid
+flowchart TB
+    subgraph Client["Frontend Layer (React + Zustand + STOMP Client)"]
+        UI[Interactive Seat Map &amp; Circuit Explorer]
+        WS_SUB[WebSocket Subscriber<br/>/topic/seat-updates]
+    end
 
-Detailed API docs:
+    subgraph Backend["Backend Core (Spring Boot 3 + Spring Security + JWT)"]
+        API[REST Controllers &amp; Auth Filter]
+        LOCK_SVC[Seat Lock Coordinator]
+        BOOK_SVC[Transactional Booking Service]
+        PAY_SVC[Razorpay Verification Service]
+        BROKER[STOMP Message Broker]
+    end
 
-    docs/api/api_reference.md
+    subgraph Data["Persistence &amp; Distributed State"]
+        REDIS[(Redis Cache<br/>TTL Seat Locks · 300s)]
+        PG[(PostgreSQL · Neon<br/>ACID System of Record)]
+        RZP[Razorpay Payment Gateway]
+    end
 
-------------------------------------------------------------------------
+    UI -->|HTTPS / JWT| API
+    API --> LOCK_SVC
+    API --> BOOK_SVC
+    API --> PAY_SVC
 
-# 🛠 Technology Stack
+    LOCK_SVC <-->|SET NX EX 300| REDIS
+    BOOK_SVC <-->|JPA / Hibernate| PG
+    PAY_SVC <-->|Order &amp; Signature Verify| RZP
 
-## Backend
+    LOCK_SVC -->|Publish Lock/Release| BROKER
+    BOOK_SVC -->|Publish Confirmed| BROKER
+    BROKER -.->|Real-Time Push| WS_SUB
+```
 
--   Spring Boot 3
--   Spring Security
--   Spring Data JPA
--   PostgreSQL
--   Redis
--   WebSockets
--   Razorpay
--   JWT Authentication
+<br />
 
-## Frontend
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  CONCURRENCY CONTROL & BOOKING SEQUENCE                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
--   React
--   React Router
--   TailwindCSS
--   Axios
--   Zustand
--   Framer Motion
--   Leaflet Maps
--   STOMP WebSocket Client
+## 🔒 Concurrency & Real-Time Booking Sequence
 
-## Infrastructure
+To guarantee zero double-bookings under concurrent seat selection, Sarathi acquires an atomic **Redis TTL lock** before initiating payment:
 
--   Docker
--   Render
--   PostgreSQL (Neon)
--   Redis
+```redis
+SET seat:bus_12:seat_22 locked NX EX 300
+```
 
-------------------------------------------------------------------------
+* **5-Minute Checkout Window (`EX 300`):** Automatically releases abandoned seats back into the available pool if payment is not completed within 300 seconds.
+* **Instant Fan-Out (`/topic/seat-updates`):** Every lock acquisition, TTL expiration, or confirmed reservation triggers a WebSocket event updating seat maps across all active browsers.
 
-# 📂 Project Structure
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as Traveler (React)
+    participant API as Spring Boot API
+    participant Redis as Redis Lock Store
+    participant WS as STOMP WebSocket Broker
+    participant RZP as Razorpay Gateway
+    participant DB as PostgreSQL (Neon)
 
-    sarathi
-    │
-    ├── frontend
-    │   └── src
-    │
-    ├── src
-    │   ├── controllers
-    │   ├── services
-    │   ├── repositories
-    │   ├── entities
-    │   └── security
-    │
-    ├── docs
-    │   ├── api
-    │   ├── architecture
-    │   ├── database
-    │   └── screenshots
-    │
-    ├── Dockerfile
-    ├── docker-compose.yml
-    └── README.md
+    User->>API: Select Seat (bus_12, seat_22)
+    API->>Redis: SET seat:bus_12:seat_22 locked NX EX 300
+    alt Seat Already Locked
+        Redis-->>API: nil (Conflict)
+        API-->>User: 409 Conflict (Seat Unavailable)
+    else Lock Acquired
+        Redis-->>API: OK
+        API->>WS: Broadcast LOCKED to /topic/seat-updates
+        API->>RZP: Create Payment Order
+        RZP-->>API: Order ID
+        API-->>User: Return Lock Token &amp; Order ID
+        User->>RZP: Complete Checkout
+        RZP-->>User: Payment Signature
+        User->>API: Verify Payment Signature
+        API->>DB: Commit Booking &amp; Payment (ACID)
+        API->>Redis: DEL seat:bus_12:seat_22 (Transition to Sold)
+        API->>WS: Broadcast BOOKED to /topic/seat-updates
+        API-->>User: Return Confirmed Booking + QR PDF Ticket
+    end
+```
 
-------------------------------------------------------------------------
+<br />
 
-# 🚀 Deployment
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  CIVILIZATIONAL DOMAIN MODEL & DATABASE SCHEMA                              -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-Sarathi is deployed using **Render Cloud Infrastructure**.
+## 🧭 Civilizational Domain Model
 
-    Frontend → Render Static Site
-    Backend → Render Web Service
-    Database → PostgreSQL
-    Cache → Redis
+```mermaid
+erDiagram
+    User ||--o{ Booking : makes
+    Booking ||--|{ Passenger : contains
+    Booking ||--|| Payment : has
 
-------------------------------------------------------------------------
+    Bus ||--o{ BusSchedule : operates
+    Bus ||--o{ RouteStop : contains
+    Bus }o--|| Circuit : belongs_to
 
-# ⚙️ Running Locally
+    BusSchedule ||--o{ Passenger : holds
 
-Clone the repository:
+    RouteStop }o--|| YatraPoint : references
 
-    git clone https://github.com/TheComputationalCore/sarathi.git
-    cd sarathi
+    YatraPoint }o--o{ Theme : categorized_by
+    YatraPoint }o--o{ Era : belongs_to
+```
 
-### Backend
+### Core Relational Entities
 
-Requirements
+| Domain Group | Tables / Entities | Responsibility |
+| :--- | :--- | :--- |
+| **Mobility Topology** | `circuits`, `buses`, `schedules`, `route_stops` | Models multi-stop transit corridors, fleet assignments, and scheduled departures. |
+| **Heritage Graph** | `heritage_nodes` (`YatraPoint`), `themes`, `eras` | Enriches geographic stops with historical eras, cultural themes, and pilgrimage context. |
+| **Reservations & Ledger** | `users`, `bookings`, `passengers`, `payments` | Tracks authenticated travelers, passenger manifests, Razorpay transactions, and ticket states. |
 
--   Java 17
--   PostgreSQL
--   Redis
+<br />
 
-Run backend:
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  APPLICATION INTERFACE SHOWCASE (ALL 11 SCREENSHOTS)                        -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-    ./mvnw spring-boot:run
+## 🖥 Application Interface Showcase
 
-Backend runs at:
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>🏛 Civilizational Mobility Homepage</strong><br />
+      <sub>Heritage circuit discovery &amp; journey search</sub><br /><br />
+      <img src="docs/screenshots/homepage1.png" alt="Homepage" width="100%" />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>🎨 Dynamic Theme &amp; Circuit Exploration</strong><br />
+      <sub>Curated cultural themes &amp; historical eras</sub><br /><br />
+      <img src="docs/screenshots/theme.png" alt="Theme Selection" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>🔐 JWT Authentication Portal</strong><br />
+      <sub>Secure traveler &amp; administrator sign-in</sub><br /><br />
+      <img src="docs/screenshots/login.png" alt="Login" width="100%" />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>📝 Traveler Onboarding</strong><br />
+      <sub>Account registration &amp; profile initialization</sub><br /><br />
+      <img src="docs/screenshots/register.png" alt="Register" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>🚌 Available Journeys &amp; Schedules</strong><br />
+      <sub>Real-time route availability &amp; stop itineraries</sub><br /><br />
+      <img src="docs/screenshots/AvailableJourneys.png" alt="Available Journeys" width="100%" />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>💺 Interactive Seat Map Selection</strong><br />
+      <sub>Live WebSocket-synchronized coach layout</sub><br /><br />
+      <img src="docs/screenshots/seatselection.png" alt="Seat Selection" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>⏱ Redis TTL Seat Lock Hold</strong><br />
+      <sub>5-minute atomic reservation countdown</sub><br /><br />
+      <img src="docs/screenshots/seatlocking.png" alt="Seat Locking" width="100%" />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>💳 Razorpay Checkout Options</strong><br />
+      <sub>Integrated multi-mode payment gateway</sub><br /><br />
+      <img src="docs/screenshots/paymentoptions.png" alt="Payment Options" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <strong>✅ Server-Verified Payment Confirmation</strong><br />
+      <sub>Cryptographic signature validation &amp; booking commit</sub><br /><br />
+      <img src="docs/screenshots/payment.png" alt="Payment Success" width="100%" />
+    </td>
+    <td width="50%" align="center" valign="top">
+      <strong>👤 Traveler Profile &amp; Booking History</strong><br />
+      <sub>Active journeys, past circuits &amp; ticket management</sub><br /><br />
+      <img src="docs/screenshots/profile.png" alt="User Profile" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <strong>📄 Generated Digital E-Ticket (PDF + QR Code)</strong><br />
+      <sub>Instant downloadable boarding pass with embedded QR verification</sub><br /><br />
+      <img src="docs/screenshots/ticketpdf.png" alt="Ticket PDF" width="65%" />
+    </td>
+  </tr>
+</table>
 
-    http://localhost:8080
+<br />
 
-### Frontend
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  TECHNOLOGY STACK & PROJECT STRUCTURE                                       -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-    cd frontend
-    npm install
-    npm start
+## 🛠 Technology Stack
 
-Frontend runs at:
+| Domain | Technologies |
+| :--- | :--- |
+| **Backend & Security** | Java 17+ · Spring Boot 3 · Spring Security · JWT Authentication · Spring Data JPA |
+| **Distributed State & Realtime** | Redis (Atomic TTL Locks) · STOMP WebSockets (`/topic/seat-updates`) |
+| **Database & Payments** | PostgreSQL (Neon Serverless) · Razorpay Payment Gateway |
+| **Frontend & UI** | React · React Router · TailwindCSS · Zustand · Framer Motion · Leaflet Maps · STOMP Client · Axios |
+| **Infrastructure & CI/CD** | Docker · Docker Compose · GitHub Actions (`ci.yml`) · Render Cloud |
 
-    http://localhost:3000
+## 📂 Repository Architecture
 
-------------------------------------------------------------------------
+```text
+sarathi/
+├── .github/workflows/
+│   └── ci.yml                      # Automated build & verification pipeline
+├── assets/
+│   ├── banner-dark.svg             # Animated dark-mode mobility & lock telemetry banner
+│   ├── banner-light.svg            # Animated light-mode mobility & lock telemetry banner
+│   ├── ticker-dark.svg             # Animated dark-mode feature ticker
+│   └── ticker-light.svg            # Animated light-mode feature ticker
+├── frontend/
+│   └── src/                        # React SPA, Zustand stores, Leaflet maps & STOMP client
+├── src/
+│   ├── controllers/                # REST endpoints & WebSocket message handlers
+│   ├── services/                   # Redis lock coordinator, booking & Razorpay logic
+│   ├── repositories/               # Spring Data JPA persistence interfaces
+│   ├── entities/                   # Domain entities (Circuit, YatraPoint, Booking, Payment)
+│   └── security/                   # JWT filters & Spring Security configuration
+├── docs/
+│   ├── api/
+│   │   └── api_reference.md        # Complete REST & WebSocket API specification
+│   ├── architecture/               # System design documentation
+│   ├── database/                   # Schema & migration references
+│   └── screenshots/                # 11 end-to-end UI walkthrough captures
+├── Dockerfile                      # Backend container image definition
+├── docker-compose.yml              # Multi-service local orchestration
+└── README.md
+```
 
-# 📄 License
+<br />
 
-MIT License
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
+<!--  DEPLOYMENT & LOCAL SETUP                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════════════════ -->
 
-------------------------------------------------------------------------
+## 🚀 Cloud Deployment Topology
 
-# 👨‍💻 Author
+Sarathi runs across a decoupled cloud architecture on **Render**:
 
-**TheComputationalCore**
+| Service Tier | Infrastructure | Role |
+| :--- | :--- | :--- |
+| **Frontend** | Render Static Site | Serves the compiled React SPA (`sarathi-frontend-3zg8.onrender.com`) |
+| **Backend API** | Render Web Service | Runs Spring Boot 3 REST APIs & STOMP WebSocket broker |
+| **Primary Database** | PostgreSQL (Neon) | Stores relational circuits, heritage nodes, bookings, and payment ledgers |
+| **Distributed Cache** | Redis | Manages atomic `300s` seat locks and ephemeral concurrency state |
 
-If you find this project interesting, please ⭐ the repository!
+## ⚙️ Running Locally
+
+### Prerequisites
+
+* **Java 17+**
+* **Node.js 18+ & npm**
+* **PostgreSQL** & **Redis** (or run via `docker compose up`)
+
+### 1. Clone Repository
+
+```bash
+git clone [https://github.com/TheComputationalCore/sarathi.git](https://github.com/TheComputationalCore/sarathi.git)
+cd sarathi
+```
+
+### 2. Start Backend (Spring Boot 3)
+
+```bash
+./mvnw spring-boot:run
+```
+
+Backend API & WebSocket endpoint will be available at: **`http://localhost:8080`**
+
+### 3. Start Frontend (React)
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Frontend application will be available at: **`http://localhost:3000`**
+
+---
+
+<p align="center">
+  <strong>MIT License</strong> © 2025–2026 <a href="https://github.com/TheComputationalCore"><strong>Dinesh Chandra (@TheComputationalCore)</strong></a><br />
+  <sub>Engineered with distributed concurrency control, real-time WebSocket synchronization, and civilizational domain modeling.</sub>
+</p>
