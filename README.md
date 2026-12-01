@@ -60,6 +60,7 @@
   <a href="#-technology-stack">Tech Stack</a>
   &nbsp;·&nbsp;
   <a href="#-running-locally">Run Locally</a>
+  &nbsp;·&nbsp;
 </p>
 
 > [!NOTE]
