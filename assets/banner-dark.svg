@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgSpaceDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712" />
+      <stop offset="50%" stop-color="#0A1124" />
+      <stop offset="100%" stop-color="#060D1F" />
+    </linearGradient>
+
+    <linearGradient id="mobilityGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="45%" stop-color="#38BDF8" />
+      <stop offset="80%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+
+    <radialGradient id="routeGlowDark" cx="15%" cy="50%" r="35%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#030712" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="gridDark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.6" opacity="0.55" />
+      <circle cx="32" cy="32" r="0.9" fill="#334155" />
+    </pattern>
+
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes pulseNode {
+      0%, 100% { r: 4.5; opacity: 0.65; }
+      50%      { r: 6.5; opacity: 1; }
+    }
+    @keyframes routeFlow {
+      0%   { stroke-dashoffset: 240; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes transitPulse {
+      0%   { transform: translate(0px, 0px); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translate(136px, -48px); opacity: 0; }
+    }
+    @keyframes wsWave {
+      0%   { r: 6; opacity: 0.9; }
+      100% { r: 22; opacity: 0; }
+    }
+    .status-pulse { animation: pulseNode 2.6s ease-in-out infinite; }
+    .circuit-line { stroke-dasharray: 8 4; animation: routeFlow 4s linear infinite; }
+    .transit-packet { animation: transitPulse 3.6s ease-in-out infinite; }
+    .ws-ring { animation: wsWave 2.4s ease-out infinite; }
+  </style>
+
+  
+  <rect width="1200" height="320" rx="16" fill="url(#bgSpaceDark)" />
+  <rect width="1200" height="320" rx="16" fill="url(#gridDark)" />
+  <rect width="1200" height="320" rx="16" fill="url(#routeGlowDark)" />
+  <rect width="1200" height="320" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#mobilityGradDark)" />
+
+  
+  
+  
+  <g transform="translate(24, 30)">
+    <rect x="0" y="0" width="220" height="260" rx="12" fill="#090F1E" fill-opacity="0.8" stroke="#1E293B" stroke-width="1.2" />
+    <text x="16" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">YATRA CIRCUIT TOPOLOGY</text>
+    <line x1="0" y1="36" x2="220" y2="36" stroke="#1E293B" stroke-width="1" />
+
+    
+    <path class="circuit-line" d="M 38 142 Q 95 142 110 112 T 182 82" fill="none" stroke="#38BDF8" stroke-width="2" />
+    <path d="M 38 142 L 85 84 L 182 82" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3" />
+    <path d="M 85 84 L 136 146 L 182 82" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,3" />
+
+    
+    <circle cx="38" cy="142" r="5" fill="#F59E0B" />
+    <circle cx="85" cy="84" r="4.5" fill="#0284C7" />
+    <circle cx="110" cy="112" r="5" fill="#10B981" />
+    <circle cx="136" cy="146" r="4.5" fill="#8B5CF6" />
+    <circle cx="182" cy="82" r="5.5" fill="#F59E0B" filter="url(#neonGlow)" />
+
+    
+    <circle class="transit-packet" cx="38" cy="142" r="4" fill="#FFFFFF" filter="url(#neonGlow)" />
+
+    
+    <text x="38" y="160" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#94A3B8">ORIGIN</text>
+    <text x="182" y="68" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#F59E0B">NODE N</text>
+
+    
+    <rect x="14" y="192" width="192" height="52" rx="8" fill="#050914" stroke="#1E293B" />
+    <text x="26" y="213" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#F59E0B">HERITAGE MOBILITY</text>
+    <text x="26" y="232" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">Circuits · Eras · Routes</text>
+  </g>
+
+  
+  
+  
+  <g transform="translate(600, 0)">
+    <g transform="translate(-215, 34)">
+      <rect x="0" y="0" width="430" height="28" rx="14" fill="#0F172A" stroke="#0284C7" stroke-width="1.2" />
+      <circle class="status-pulse" cx="20" cy="14" r="4.5" fill="#10B981" />
+      <text x="224" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#38BDF8" letter-spacing="1.2">DISTRIBUTED SYSTEMS · REAL-TIME BOOKING</text>
+    </g>
+
+    <text x="0" y="108" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">
+      Sarathi Mobility Network
+    </text>
+    <text x="0" y="146" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#F59E0B" letter-spacing="-0.4">
+      Civilizational &amp; Heritage Transit Infrastructure
+    </text>
+
+    <text x="0" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#94A3B8">
+      Event-Driven Seat Locking, STOMP WebSockets &amp; Verified Payment Pipelines
+    </text>
+
+    <line x1="-260" y1="204" x2="260" y2="204" stroke="#1E293B" stroke-width="1.2" />
+
+    <g transform="translate(-310, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="145" height="30" rx="6" fill="#0F172A" stroke="#334155" />
+      <text x="72" y="19" text-anchor="middle" fill="#38BDF8">Spring Boot 3</text>
+
+      <rect x="155" y="0" width="145" height="30" rx="6" fill="#0F172A" stroke="#334155" />
+      <text x="227" y="19" text-anchor="middle" fill="#EF4444">Redis TTL Locks</text>
+
+      <rect x="310" y="0" width="150" height="30" rx="6" fill="#0F172A" stroke="#334155" />
+      <text x="385" y="19" text-anchor="middle" fill="#10B981">STOMP WebSockets</text>
+
+      <rect x="470" y="0" width="150" height="30" rx="6" fill="#0F172A" stroke="#334155" />
+      <text x="545" y="19" text-anchor="middle" fill="#F59E0B">React + Razorpay</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g transform="translate(956, 30)">
+    <rect x="0" y="0" width="220" height="260" rx="12" fill="#090F1E" fill-opacity="0.8" stroke="#1E293B" stroke-width="1.2" />
+    <text x="16" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">REDIS + WS SYNC ENGINE</text>
+    <line x1="0" y1="36" x2="220" y2="36" stroke="#1E293B" stroke-width="1" />
+
+    
+    <g transform="translate(32, 54)">
+      
+      <rect x="0" y="0" width="28" height="24" rx="4" fill="#0F172A" stroke="#10B981" stroke-width="1.2" />
+      <rect x="38" y="0" width="28" height="24" rx="4" fill="#0F172A" stroke="#10B981" stroke-width="1.2" />
+      <rect x="90" y="0" width="28" height="24" rx="4" fill="#7F1D1D" stroke="#EF4444" stroke-width="1.2" />
+      <rect x="128" y="0" width="28" height="24" rx="4" fill="#0F172A" stroke="#10B981" stroke-width="1.2" />
+
+      
+      <rect x="0" y="34" width="28" height="24" rx="4" fill="#0F172A" stroke="#10B981" stroke-width="1.2" />
+      <rect x="38" y="34" width="28" height="24" rx="4" fill="#78350F" stroke="#F59E0B" stroke-width="1.5" />
+      <circle class="ws-ring" cx="52" cy="46" r="6" fill="none" stroke="#F59E0B" stroke-width="1.5" />
+      <rect x="90" y="34" width="28" height="24" rx="4" fill="#0F172A" stroke="#10B981" stroke-width="1.2" />
+      <rect x="128" y="34" width="28" height="24" rx="4" fill="#7F1D1D" stroke="#EF4444" stroke-width="1.2" />
+
+      
+      <circle cx="8" cy="82" r="3.5" fill="#10B981" />
+      <text x="17" y="85" font-family="ui-monospace, monospace" font-size="9" fill="#94A3B8">Open</text>
+
+      <circle cx="62" cy="82" r="3.5" fill="#F59E0B" />
+      <text x="71" y="85" font-family="ui-monospace, monospace" font-size="9" fill="#F59E0B">TTL 300s</text>
+
+      <circle cx="126" cy="82" r="3.5" fill="#EF4444" />
+      <text x="135" y="85" font-family="ui-monospace, monospace" font-size="9" fill="#94A3B8">Sold</text>
+    </g>
+
+    
+    <rect x="14" y="192" width="192" height="52" rx="8" fill="#050914" stroke="#1E293B" />
+    <text x="26" y="213" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#10B981">/topic/seat-updates</text>
+    <text x="26" y="232" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">EX 300s · QR PDF Ticket</text>
+  </g>
+</svg>
